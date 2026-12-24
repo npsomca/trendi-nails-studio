@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trendi Nail Studio | Book Online</title>
+  <title>Trendi Nails Studio | White Rock, BC</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,14 +17,14 @@
         <span class="brand-mark">TN</span>
         <div>
           <span class="brand-name">TRENDI</span>
-          <span class="brand-sub">NAIL STUDIO</span>
+          <span class="brand-sub">NAILS STUDIO</span>
         </div>
       </a>
 
       <nav class="nav-links">
-        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#pricing" data-i18n="nav_services">Services & Pricing</a>
         <a href="#booking" data-i18n="nav_book">Book Now</a>
-        <a href="#locations" data-i18n="nav_locations">Locations</a>
+        <a href="#locations" data-i18n="nav_locations">Location</a>
       </nav>
 
       <div class="header-actions">
@@ -45,40 +45,36 @@
   <main class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow" data-i18n="hero_eyebrow">CANADA'S PREMIER NAIL CARE</span>
+        <span class="eyebrow">WHITE ROCK, BC · PENINSULA VILLAGE</span>
         <h1 data-i18n="hero_title">Elevate Your Natural Beauty</h1>
         <p data-i18n="hero_desc">
-          Modern manicure, spa pedicure, Gel-X extensions, and custom nail art across 2 locations in Canada. Book online in 6 languages with instant email confirmation.
+          Manicures, Spa Pedicures, Acrylic Nails, Eyelash Extensions & Waxing in White Rock, BC. Book online in 6 languages with instant email confirmation.
         </p>
 
         <div class="hero-stats">
-          <div class="stat-pill">★ 4.9 <span data-i18n="stat_reviews">(2,400+ reviews)</span></div>
-          <div class="stat-pill" data-i18n="stat_locations">2 Locations in Canada</div>
+          <a href="tel:+16043850898" class="stat-pill" style="text-decoration:none; color:inherit;">📞 604.385.0898</a>
+          <div class="stat-pill">📍 120-15355 24 Ave</div>
           <div class="stat-pill" data-i18n="stat_langs">6 Languages Supported</div>
         </div>
 
-        <section id="services" class="popular-services">
+        <section class="popular-services">
           <h3 data-i18n="popular_title">Popular Services</h3>
-          <div class="service-mini-grid">
+          <div class="service-mini-grid" id="popularServicesGrid">
             <div class="service-mini-card">
-              <img src="https://fhgtqbgmxwbtmrhqtccc.supabase.co/storage/v1/object/public/trendi-images/hinh1.jpg" alt="Gel Manicure" class="service-thumb" />
-              <strong data-i18n="svc_gel">Gel Manicure</strong>
-              <span>$45 CAD · 40m</span>
+              <strong>Shellac/Gel Manicure</strong>
+              <span>$40 Colour · $45 French</span>
             </div>
             <div class="service-mini-card">
-              <strong data-i18n="svc_pedi">Spa Pedicure</strong>
-              <img src="https://fhgtqbgmxwbtmrhqtccc.supabase.co/storage/v1/object/public/trendi-images/hinh2.jpg" alt="Spa Pedicure" class="service-thumb" />
-              <span>$55 CAD · 45m</span>
+              <strong>Spa Shellac/Gel Pedicure</strong>
+              <span>$65 Colour · $70 French</span>
             </div>
             <div class="service-mini-card">
-              <strong data-i18n="svc_gelx">Gel-X Extensions</strong>
-              <img src="https://fhgtqbgmxwbtmrhqtccc.supabase.co/storage/v1/object/public/trendi-images/hinh3.jpg" alt="Gel-X Extensions" class="service-thumb" />
-              <span>$85 CAD · 60m</span>
+              <strong>Combo Shellac Mani/Pedi</strong>
+              <span>$85 (French extra)</span>
             </div>
             <div class="service-mini-card">
-              <strong data-i18n="svc_dip">Dip Powder</strong>
-              <img src="https://fhgtqbgmxwbtmrhqtccc.supabase.co/storage/v1/object/public/trendi-images/hinh4.jpg" alt="Dip Powder" class="service-thumb" />
-              <span>$55 CAD · 45m</span>
+              <strong>Eyelash Classic Full Set</strong>
+              <span>$80 Full · $60+ Fill</span>
             </div>
           </div>
         </section>
@@ -90,10 +86,11 @@
         <form id="bookingForm">
           <!-- Step 1: Location -->
           <div class="form-step">
-            <label class="step-label"><span class="step-num">1</span> <span data-i18n="step1">Select Location</span></label>
+            <label class="step-label"><span class="step-num">1</span> <span data-i18n="step1">Location</span></label>
             <div class="pill-group" id="locationGroup">
-              <button type="button" class="pill active" data-value="Location 1 - Downtown">Location 1 (Surrey)</button>
-              <button type="button" class="pill" data-value="Location 2 - Westside">Location 2 (To be confirmed soon)</button>
+              <button type="button" class="pill active" data-value="Peninsula Village (120-15355 24 Ave, White Rock, BC)">
+                Peninsula Village · White Rock
+              </button>
             </div>
           </div>
 
@@ -101,11 +98,42 @@
           <div class="form-step">
             <label class="step-label" for="serviceSelect"><span class="step-num">2</span> <span data-i18n="step2">Select Service</span></label>
             <select id="serviceSelect" class="form-control" required>
-              <option value="Gel Manicure ($45 CAD - 40m)" data-i18n="opt_gel">Gel Manicure ($45 CAD - 40m)</option>
-              <option value="Spa Pedicure ($55 CAD - 45m)" data-i18n="opt_pedi">Spa Pedicure ($55 CAD - 45m)</option>
-              <option value="Gel-X Extensions ($85 CAD - 60m)" data-i18n="opt_gelx">Gel-X Extensions ($85 CAD - 60m)</option>
-              <option value="Dip Powder ($55 CAD - 45m)" data-i18n="opt_dip">Dip Powder ($55 CAD - 45m)</option>
-              <option value="Custom Nail Art (From $20 CAD)" data-i18n="opt_art">Custom Nail Art (From $20 CAD)</option>
+              <optgroup label="Manicures">
+                <option value="Manicure - Regular Polish ($25 / $30 French)">Regular Polish ($25 / $30 French)</option>
+                <option value="Manicure - Spa Regular Polish ($35 / $40 French)">Spa Regular Polish ($35 / $40 French)</option>
+                <option value="Manicure - Shellac/Gel Polish ($40 / $45 French)">Shellac/Gel Polish ($40 / $45 French)</option>
+                <option value="Manicure - Shellac/Gel Polish Change ($35 / $40 French)">Shellac/Gel Polish Change ($35 / $40 French)</option>
+              </optgroup>
+              <optgroup label="Pedicures">
+                <option value="Pedicure - Regular Polish ($40 / $45 French)">Regular Polish ($40 / $45 French)</option>
+                <option value="Pedicure - Spa Regular Polish ($50 / $55 French)">Spa Regular Polish ($50 / $55 French)</option>
+                <option value="Pedicure - Shellac/Gel Polish ($55 / $60 French)">Shellac/Gel Polish ($55 / $60 French)</option>
+                <option value="Pedicure - Spa Shellac/Gel Polish ($65 / $70 French)">Spa Shellac/Gel Polish ($65 / $70 French)</option>
+              </optgroup>
+              <optgroup label="Combo Packages">
+                <option value="Combo - Regular Polish Mani/Pedi ($55)">Regular Polish Mani/Pedi ($55)</option>
+                <option value="Combo - Regular Polish Spa Mani/Pedi ($75)">Regular Polish Spa Mani/Pedi ($75)</option>
+                <option value="Combo - Gel Mani / Regular Pedi ($75)">Gel Polish Mani / Regular Pedi ($75)</option>
+                <option value="Combo - Shellac/Gel Mani/Pedi ($85)">Shellac/Gel Polish Mani/Pedi ($85)</option>
+              </optgroup>
+              <optgroup label="Acrylic Nails">
+                <option value="Acrylic - Full Set Shellac/Gel ($60 / $65 French)">Full Set Shellac/Gel Polish ($60 / $65 French)</option>
+                <option value="Acrylic - Full Set Ombre ($65)">Full Set Ombre ($65)</option>
+                <option value="Acrylic - Fill Shellac/Gel ($50 / $55 French)">Fill Shellac/Gel Polish ($50 / $55 French)</option>
+                <option value="Acrylic - Fill Ombre ($55)">Fill Ombre ($55)</option>
+              </optgroup>
+              <optgroup label="Eyelash Extensions">
+                <option value="Eyelash - Classic Full Set ($80)">Classic Full Set ($80)</option>
+                <option value="Eyelash - Hybrid Full Set ($95)">Hybrid Full Set ($95)</option>
+                <option value="Eyelash - Volume Full Set ($100)">Volume Full Set ($100)</option>
+                <option value="Eyelash - Mega Full Set ($150)">Mega Full Set ($150)</option>
+              </optgroup>
+              <optgroup label="Waxing & Extra Services">
+                <option value="Waxing - Eye Brows ($12)">Waxing: Eye Brows ($12)</option>
+                <option value="Waxing - Full Face ($35)">Waxing: Full Face ($35)</option>
+                <option value="Waxing - Brazilian ($45+)">Waxing: Brazilian ($45+)</option>
+                <option value="Extra - Massage 1 Hour ($80)">Massage ($80 / 1 hour)</option>
+              </optgroup>
             </select>
           </div>
 
@@ -121,7 +149,7 @@
             </div>
           </div>
 
-          <!-- Step 4: Date, Time & Customer Info -->
+          <!-- Step 4: Date, Time & Contact -->
           <div class="form-step">
             <label class="step-label"><span class="step-num">4</span> <span data-i18n="step4">Date, Time & Contact</span></label>
             <div class="row-2">
@@ -142,14 +170,13 @@
             </div>
           </div>
 
-          <!-- Honeypot anti-spam (ẩn) -->
           <input type="text" id="websiteTrap" style="display:none" tabindex="-1" autocomplete="off" />
 
           <button type="submit" id="submitBtn" class="btn btn-primary btn-block" data-i18n="btn_confirm">
             Confirm Booking
           </button>
           <p class="form-note" data-i18n="form_note">
-            Instant notification will be sent to Trendi Nail Studio manager.
+            Instant notification will be sent to Trendi Nails Studio manager.
           </p>
           <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </form>
@@ -157,25 +184,159 @@
     </div>
   </main>
 
-  <footer id="locations" class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-col">
-      <strong>Trendi Nail Studio — Location 1 (Surrey)</strong>
-      <p>15355 24 Ave #120, Surrey, BC V4A 2H9</p>
-      <p>Phone: <a href="tel:+16043850898">(416) 385-0898</a></p>
-    </div>
-    <div class="footer-col">
-      <strong>Trendi Nail Studio — Location 2 (Surrey)</strong>
-      <p>To be confirmed</p>
-      <p>Phone: <a href="tel:+17783894078">(416) 389-4078</a></p>
-    </div>
-    <div class="footer-col">
-      <strong data-i18n="footer_hours_title">Opening Hours</strong>
-      <p data-i18n="footer_hours">Mon–Sat: 9:30 AM – 7:00 PM | Sun: 11:00 AM – 5:00 PM</p>
-    </div>
-  </div>
-</footer>
+  <!-- FULL PRICE LIST SECTION -->
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <h2 class="section-title">Service Menu & Pricing</h2>
+      <div class="pricing-grid">
 
+        <!-- 1. Manicures -->
+        <div class="price-card">
+          <h3>Manicures</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
+            <tbody>
+              <tr><td>Regular Polish</td><td>$25</td><td>$30</td></tr>
+              <tr><td>Spa Regular Polish</td><td>$35</td><td>$40</td></tr>
+              <tr><td>Child 12 &amp; under Regular Polish</td><td>$15</td><td>$20</td></tr>
+              <tr><td>Regular Polish Change</td><td>$15</td><td>$20</td></tr>
+              <tr><td>Shellac/Gel Polish</td><td>$40</td><td>$45</td></tr>
+              <tr><td>Shellac/Gel Polish Change</td><td>$35</td><td>$40</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. Pedicures -->
+        <div class="price-card">
+          <h3>Pedicures</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
+            <tbody>
+              <tr><td>Regular Polish</td><td>$40</td><td>$45</td></tr>
+              <tr><td>Mini Regular Polish</td><td>$35</td><td>$40</td></tr>
+              <tr><td>Spa Regular Polish</td><td>$50</td><td>$55</td></tr>
+              <tr><td>Child 12 &amp; under Regular Polish</td><td>$20</td><td>$25</td></tr>
+              <tr><td>Regular Polish Change</td><td>$15</td><td>$20</td></tr>
+              <tr><td>Shellac/Gel Polish</td><td>$55</td><td>$60</td></tr>
+              <tr><td>Mini Shellac/Gel Polish</td><td>$50</td><td>$55</td></tr>
+              <tr><td>Spa Shellac/Gel Polish</td><td>$65</td><td>$70</td></tr>
+              <tr><td>Shellac/Gel Polish Change</td><td>$35</td><td>$40</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Combo Packages -->
+        <div class="price-card">
+          <h3>Combo Packages</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
+            <tbody>
+              <tr><td>Regular Polish Mani/Pedi</td><td>$55</td><td>extra</td></tr>
+              <tr><td>Regular Polish Spa Mani/Pedi</td><td>$75</td><td>extra</td></tr>
+              <tr><td>Gel Polish Mani/Regular Pedi</td><td>$75</td><td>extra</td></tr>
+              <tr><td>Shellac/Gel Polish Mani/Pedi</td><td>$85</td><td>extra</td></tr>
+              <tr><td>Child 12 &amp; under Regular Polish</td><td>$35</td><td>extra</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. Acrylic Nails -->
+        <div class="price-card">
+          <h3>Acrylic Nails</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
+            <tbody>
+              <tr><td>Full Set Shellac/Gel Polish</td><td>$60</td><td>$65</td></tr>
+              <tr><td>Full Set Ombre</td><td>$65</td><td>$65</td></tr>
+              <tr><td>Full Set Regular Polish</td><td>$55</td><td>$60</td></tr>
+              <tr><td>Fill Shellac/Gel Polish</td><td>$50</td><td>$55</td></tr>
+              <tr><td>Fill Ombre</td><td>$55</td><td>$55</td></tr>
+              <tr><td>Fill Regular Polish</td><td>$45</td><td>$50</td></tr>
+              <tr><td>Shellac/Gel Polish Removal</td><td>$10</td><td>$10</td></tr>
+              <tr><td>Acrylic Removal</td><td>$20</td><td>$20</td></tr>
+              <tr><td>Nail Repair</td><td>$6</td><td>$8</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. Eyelash Extensions -->
+        <div class="price-card">
+          <h3>Eyelash Extensions</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Full Set</th><th>Fill</th></tr></thead>
+            <tbody>
+              <tr><td>Classic</td><td>$80</td><td>$60+</td></tr>
+              <tr><td>Hybrid</td><td>$95</td><td>$65+</td></tr>
+              <tr><td>Volume</td><td>$100</td><td>$70+</td></tr>
+              <tr><td>Mega</td><td>$150</td><td>$90+</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6. Waxing -->
+        <div class="price-card">
+          <h3>Waxing</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Price</th></tr></thead>
+            <tbody>
+              <tr><td>Eye Brows</td><td>$12</td></tr>
+              <tr><td>Upper Lip</td><td>$8</td></tr>
+              <tr><td>Chin</td><td>$10</td></tr>
+              <tr><td>Full Face</td><td>$35</td></tr>
+              <tr><td>Toes/Fingers</td><td>$10</td></tr>
+              <tr><td>Full Arm</td><td>$30</td></tr>
+              <tr><td>Half Arm</td><td>$20</td></tr>
+              <tr><td>Under Arm</td><td>$15</td></tr>
+              <tr><td>Full Leg</td><td>$50</td></tr>
+              <tr><td>Half Leg</td><td>$30</td></tr>
+              <tr><td>Bikini Line</td><td>$25</td></tr>
+              <tr><td>Brazilian</td><td>$45+</td></tr>
+              <tr><td>Full Back</td><td>$45</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 7. Extra Services -->
+        <div class="price-card">
+          <h3>Extra Services</h3>
+          <table class="price-table">
+            <thead><tr><th>Service</th><th>Price</th></tr></thead>
+            <tbody>
+              <tr><td>Nail Art</td><td>$5/nail</td></tr>
+              <tr><td>Rhinestones</td><td>$.50/gem</td></tr>
+              <tr><td>Cutting Nails</td><td>$15</td></tr>
+              <tr><td>Foot Massage</td><td>$1/minute</td></tr>
+              <tr><td>Massage (one hour)</td><td>$80</td></tr>
+              <tr><td>Massage (half hour)</td><td>$45</td></tr>
+              <tr><td>Eyebrow Tinting</td><td>$15</td></tr>
+              <tr><td>Eyelash Tinting</td><td>$25</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="locations" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <strong>Trendi Nails Studio</strong>
+        <p>120-15355 24 Ave @ Peninsula Village<br>White Rock, BC V4A 2H9</p>
+      </div>
+      <div class="footer-col">
+        <strong>Contact</strong>
+        <p>Phone: <a href="tel:+16043850898">604.385.0898</a></p>
+        <p>Instagram: <a href="https://instagram.com/trendi_nails_studio" target="_blank" rel="noopener">@trendi_nails_studio</a></p>
+      </div>
+      <div class="footer-col">
+        <strong>Opening Hours</strong>
+        <p>Mon–Sat: 10:00 AM – 7:00 PM</p>
+        <p>Sunday: 11:00 AM – 5:00 PM</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="i18n.js"></script>
   <script src="app.js"></script>
