@@ -1,6 +1,7 @@
 let adminPass = sessionStorage.getItem("trendi_admin_pass") || "";
 let allBookings = [];
 let allServices = [];
+let allAttendance = [];
 
 const loginBox = document.getElementById("loginBox");
 const adminApp = document.getElementById("adminApp");
@@ -33,10 +34,12 @@ async function enterAdmin() {
   try {
     allBookings = await apiGet("bookings");
     allServices = await apiGet("services");
+    allAttendance = await apiGet("attendance");
     loginBox.style.display = "none";
     adminApp.style.display = "block";
     renderBookings();
     renderServices();
+    renderAttendance();
   } catch (err) {
     sessionStorage.removeItem("trendi_admin_pass");
     adminPass = "";
@@ -169,6 +172,52 @@ document.getElementById("searchService").addEventListener("input", renderService
 document.getElementById("refreshServices").addEventListener("click", async () => {
   allServices = await apiGet("services");
   renderServices();
+});
+
+// Attendance
+function renderAttendance() {
+  const d = document.getElementById("filterAttDate").value;
+  const q = document.getElementById("filterAttStaff").value.toLowerCase().trim();
+  const tbody = document.getElementById("attendanceBody");
+  const totalEl = document.getElementById("attTotalHours");
+
+  const filtered = allAttendance.filter((a) => {
+    if (d && a.work_date !== d) return false;
+    if (q && !(a.staff_name || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const sumHours = filtered.reduce((acc, a) => acc + (Number(a.total_hours) || 0), 0);
+  totalEl.textContent = `Total: ${sumHours.toFixed(2)} hrs`;
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#7a6a63;">No attendance records found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((a) => {
+    const inTime = new Date(a.clock_in).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const outTime = a.clock_out
+      ? new Date(a.clock_out).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      : `<span class="badge badge-pending">Working...</span>`;
+    const hrs = a.total_hours != null ? `${Number(a.total_hours).toFixed(2)} hrs` : "-";
+    return `
+      <tr>
+        <td><strong>${a.work_date}</strong></td>
+        <td><strong>${a.staff_name}</strong></td>
+        <td>${inTime}</td>
+        <td>${outTime}</td>
+        <td><strong>${hrs}</strong></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.getElementById("filterAttDate").addEventListener("change", renderAttendance);
+document.getElementById("filterAttStaff").addEventListener("input", renderAttendance);
+document.getElementById("refreshAttendance").addEventListener("click", async () => {
+  allAttendance = await apiGet("attendance");
+  renderAttendance();
 });
 
 if (adminPass) enterAdmin();
