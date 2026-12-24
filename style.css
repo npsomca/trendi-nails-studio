@@ -469,3 +469,34 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Thu gọn và xếp 4 ảnh Gallery thành 1 hàng ngang */
+.gallery-section {
+  padding: 24px 0 56px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 240px;       /* Khống chế chiều cao cố định cho gọn đẹp */
+  object-fit: cover;   /* Cắt vừa khung, không bị méo hình */
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+/* Trên điện thoại thì xếp 2 cột */
+@media (max-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .gallery-grid img {
+    height: 180px;
+  }
+}
