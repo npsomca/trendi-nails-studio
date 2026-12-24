@@ -8,7 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Màn hình đăng nhập -->
   <div id="loginBox" class="login-wrapper">
     <div class="login-card">
       <h1>Trendi Nails Studio</h1>
@@ -18,10 +17,14 @@
         <button type="submit" class="btn btn-primary">Sign In</button>
       </form>
       <div id="loginError" class="error-text"></div>
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8ded8;">
+        <a href="/staff.html" class="btn btn-outline" style="width: 100%; text-align: center;">
+          Staff Check-in (PIN)
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Giao diện quản lý chính -->
   <div id="adminApp" class="admin-app" style="display:none;">
     <header class="admin-header">
       <div class="container header-inner">
@@ -32,7 +35,6 @@
           <a href="/staff.html" class="btn btn-outline btn-sm">Staff Check-in</a>
           <a href="/" class="btn btn-outline btn-sm">View Website</a>
           <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
-      
         </div>
       </div>
     </header>
@@ -56,6 +58,7 @@
             <option value="cancelled">Cancelled</option>
           </select>
           <button id="refreshBookings" class="btn btn-outline btn-sm">Refresh</button>
+          <button id="exportBookingsBtn" class="btn btn-outline btn-sm">Export Excel (CSV)</button>
         </div>
 
         <div class="table-wrap">
@@ -98,13 +101,14 @@
           </table>
         </div>
       </section>
-      
-            <!-- TAB 3: ATTENDANCE -->
+
+      <!-- TAB 3: ATTENDANCE -->
       <section id="tab-attendance" class="tab-panel">
         <div class="toolbar">
           <input type="date" id="filterAttDate" class="input" />
           <input type="text" id="filterAttStaff" class="input" placeholder="Search staff name..." />
           <button id="refreshAttendance" class="btn btn-outline btn-sm">Refresh</button>
+          <button id="exportAttBtn" class="btn btn-outline btn-sm">Export Excel (CSV)</button>
           <strong id="attTotalHours" style="margin-left:auto; color:#1f7a4c;">Total: 0.00 hrs</strong>
         </div>
 
@@ -123,7 +127,6 @@
           </table>
         </div>
       </section>
-            
     </main>
   </div>
 
