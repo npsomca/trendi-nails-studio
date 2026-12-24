@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Check-in | Trendi Nails Studio</title>
+  <link rel="stylesheet" href="staff.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="header">
+        <h1>Trendi Nails Studio</h1>
+        <p id="liveClock" class="clock">--:--:--</p>
+      </div>
+
+      <div class="pin-display">
+        <input type="password" id="pinInput" maxlength="4" placeholder="Enter 4-digit PIN" readonly />
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key" data-num="1">1</button>
+        <button type="button" class="key" data-num="2">2</button>
+        <button type="button" class="key" data-num="3">3</button>
+        <button type="button" class="key" data-num="4">4</button>
+        <button type="button" class="key" data-num="5">5</button>
+        <button type="button" class="key" data-num="6">6</button>
+        <button type="button" class="key" data-num="7">7</button>
+        <button type="button" class="key" data-num="8">8</button>
+        <button type="button" class="key" data-num="9">9</button>
+        <button type="button" class="key key-muted" id="clearBtn">Clear</button>
+        <button type="button" class="key" data-num="0">0</button>
+        <button type="button" class="key key-muted" id="backBtn">⌫</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="clockInBtn" class="btn btn-in">Clock In</button>
+        <button type="button" id="clockOutBtn" class="btn btn-out">Clock Out</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg" role="status"></div>
+
+      <div class="recent-box">
+        <h3>Recent Activity</h3>
+        <div id="recentList" class="recent-list">Loading...</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a> · <a href="/admin.html">Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="staff.js"></script>
+</body>
+</html>
