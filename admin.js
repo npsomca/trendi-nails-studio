@@ -8,6 +8,24 @@ const adminApp = document.getElementById("adminApp");
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
 
+function downloadCSV(filename, headers, rows) {
+  const escapeCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [
+    headers.map(escapeCell).join(","),
+    ...rows.map((r) => r.map(escapeCell).join(","))
+  ].join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 async function apiGet(type) {
   const res = await fetch(`/api/admin?type=${type}`, {
     headers: { "x-admin-password": adminPass }
@@ -64,7 +82,6 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   location.reload();
 });
 
-// Tabs
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -75,16 +92,19 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 });
 
 // Bookings
-function renderBookings() {
+function getFilteredBookings() {
   const d = document.getElementById("filterDate").value;
   const st = document.getElementById("filterStatus").value;
-  const tbody = document.getElementById("bookingsBody");
-
-  const filtered = allBookings.filter((b) => {
+  return allBookings.filter((b) => {
     if (d && b.booking_date !== d) return false;
     if (st && b.status !== st) return false;
     return true;
   });
+}
+
+function renderBookings() {
+  const tbody = document.getElementById("bookingsBody");
+  const filtered = getFilteredBookings();
 
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#7a6a63;">No bookings found.</td></tr>`;
@@ -129,6 +149,24 @@ document.getElementById("filterStatus").addEventListener("change", renderBooking
 document.getElementById("refreshBookings").addEventListener("click", async () => {
   allBookings = await apiGet("bookings");
   renderBookings();
+});
+document.getElementById("exportBookingsBtn").addEventListener("click", () => {
+  const rows = getFilteredBookings().map((b) => [
+    b.booking_date,
+    b.booking_time,
+    b.customer_name,
+    b.customer_phone,
+    b.customer_email || "",
+    b.service,
+    b.technician,
+    b.status,
+    b.location || ""
+  ]);
+  downloadCSV(
+    `trendi-bookings-${new Date().toISOString().slice(0, 10)}.csv`,
+    ["Date", "Time", "Customer", "Phone", "Email", "Service", "Technician", "Status", "Location"],
+    rows
+  );
 });
 
 // Services
@@ -175,17 +213,20 @@ document.getElementById("refreshServices").addEventListener("click", async () =>
 });
 
 // Attendance
-function renderAttendance() {
+function getFilteredAttendance() {
   const d = document.getElementById("filterAttDate").value;
   const q = document.getElementById("filterAttStaff").value.toLowerCase().trim();
-  const tbody = document.getElementById("attendanceBody");
-  const totalEl = document.getElementById("attTotalHours");
-
-  const filtered = allAttendance.filter((a) => {
+  return allAttendance.filter((a) => {
     if (d && a.work_date !== d) return false;
     if (q && !(a.staff_name || "").toLowerCase().includes(q)) return false;
     return true;
   });
+}
+
+function renderAttendance() {
+  const tbody = document.getElementById("attendanceBody");
+  const totalEl = document.getElementById("attTotalHours");
+  const filtered = getFilteredAttendance();
 
   const sumHours = filtered.reduce((acc, a) => acc + (Number(a.total_hours) || 0), 0);
   totalEl.textContent = `Total: ${sumHours.toFixed(2)} hrs`;
@@ -218,6 +259,20 @@ document.getElementById("filterAttStaff").addEventListener("input", renderAttend
 document.getElementById("refreshAttendance").addEventListener("click", async () => {
   allAttendance = await apiGet("attendance");
   renderAttendance();
+});
+document.getElementById("exportAttBtn").addEventListener("click", () => {
+  const rows = getFilteredAttendance().map((a) => [
+    a.work_date,
+    a.staff_name,
+    new Date(a.clock_in).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    a.clock_out ? new Date(a.clock_out).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Working",
+    a.total_hours != null ? Number(a.total_hours).toFixed(2) : ""
+  ]);
+  downloadCSV(
+    `trendi-attendance-${new Date().toISOString().slice(0, 10)}.csv`,
+    ["Date", "Staff", "Clock In", "Clock Out", "Total Hours"],
+    rows
+  );
 });
 
 if (adminPass) enterAdmin();
