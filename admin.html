@@ -47,9 +47,13 @@
         <button class="tab-btn" data-tab="staff">Staff</button>
       </div>
 
-      <!-- TAB 1: BOOKINGS -->
+      <!-- TAB 1: BOOKINGS (LIST + CALENDAR) -->
       <section id="tab-bookings" class="tab-panel active">
         <div class="toolbar">
+          <div class="view-toggle">
+            <button type="button" id="viewCalendarBtn" class="btn btn-sm btn-primary-inline">Calendar</button>
+            <button type="button" id="viewListBtn" class="btn btn-sm btn-outline">List View</button>
+          </div>
           <input type="date" id="filterDate" class="input" />
           <select id="filterStatus" class="input">
             <option value="">All Status</option>
@@ -62,7 +66,14 @@
           <button id="exportBookingsBtn" class="btn btn-outline btn-sm">Export Excel (CSV)</button>
         </div>
 
-        <div class="table-wrap">
+        <!-- CALENDAR VIEW -->
+        <div id="calendarViewWrap">
+          <div id="calDateStrip" class="date-strip"></div>
+          <div id="calendarGridWrap" class="calendar-scroll"></div>
+        </div>
+
+        <!-- LIST VIEW -->
+        <div id="listViewWrap" class="table-wrap" style="display:none;">
           <table class="data-table">
             <thead>
               <tr>
