@@ -1,344 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trendi Nails Studio | White Rock, BC</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark">TN</span>
-        <div>
-          <span class="brand-name">TRENDI</span>
-          <span class="brand-sub">NAILS STUDIO</span>
-        </div>
-      </a>
+-- 1. Tạo bảng nail_services (nếu đã có bản cũ muốn làm sạch thì bỏ comment dòng dưới)
+-- drop table if exists nail_services;
 
-      <nav class="nav-links">
-        <a href="#pricing" data-i18n="nav_services">Services & Pricing</a>
-        <a href="#booking" data-i18n="nav_book">Book Now</a>
-        <a href="#locations" data-i18n="nav_locations">Location</a>
-      </nav>
+create table if not exists nail_services (
+  id bigint generated always as identity primary key,
+  category text not null,
+  name_en text not null,
+  name_fr text,
+  name_vi text,
+  name_zh text,
+  name_ko text,
+  name_es text,
+  price_primary text not null,   -- Cột Colour / Full Set / Price
+  price_secondary text,          -- Cột French / Fill (nếu có)
+  popular boolean default false,
+  image_url text,
+  sort_order int default 0,
+  is_active boolean default true
+);
 
-      <div class="header-actions">
-        <select id="langSelect" class="lang-select" aria-label="Language">
-          <option value="en">EN · English</option>
-          <option value="fr">FR · Français</option>
-          <option value="vi">VI · Tiếng Việt</option>
-          <option value="zh">ZH · 中文</option>
-          <option value="ko">KO · 한국어</option>
-          <option value="es">ES · Español</option>
-        </select>
-        <a href="#booking" class="btn btn-primary btn-sm" data-i18n="btn_book_top">Book Appointment</a>
-      </div>
-    </div>
-  </header>
+-- 2. Bật RLS và cho phép khách xem web đọc bảng giá
+alter table nail_services enable row level security;
 
-  <!-- Hero + Booking Card -->
-  <main class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">WHITE ROCK, BC · PENINSULA VILLAGE</span>
-        <h1 data-i18n="hero_title">Elevate Your Natural Beauty</h1>
-        <p data-i18n="hero_desc">
-          Manicures, Spa Pedicures, Acrylic Nails, Eyelash Extensions & Waxing in White Rock, BC. Book online in 6 languages with instant email confirmation.
-        </p>
+drop policy if exists "Public read nail_services" on nail_services;
+create policy "Public read nail_services"
+  on nail_services for select
+  using (is_active = true);
 
-        <div class="hero-stats">
-          <a href="tel:+16043850898" class="stat-pill" style="text-decoration:none; color:inherit;">📞 604.385.0898</a>
-          <div class="stat-pill">📍 120-15355 24 Ave</div>
-          <div class="stat-pill" data-i18n="stat_langs">6 Languages Supported</div>
-        </div>
+-- 3. Nạp toàn bộ dịch vụ từ brochure Trendi Nails Studio
+insert into nail_services (category, name_en, name_vi, price_primary, price_secondary, popular, sort_order) values
+-- Manicures
+('Manicures', 'Regular Polish', 'Sơn thường (Regular Polish)', '$25', '$30', false, 1),
+('Manicures', 'Spa Regular Polish', 'Spa sơn thường', '$35', '$40', false, 2),
+('Manicures', 'Child 12 & under Regular Polish', 'Trẻ em dưới 12 tuổi (Sơn thường)', '$15', '$20', false, 3),
+('Manicures', 'Regular Polish Change', 'Thay sơn thường', '$15', '$20', false, 4),
+('Manicures', 'Shellac/Gel Polish', 'Sơn Gel / Shellac', '$40', '$45', true, 5),
+('Manicures', 'Shellac/Gel Polish Change', 'Thay sơn Gel / Shellac', '$35', '$40', false, 6),
 
-        <section class="popular-services">
-          <h3 data-i18n="popular_title">Popular Services</h3>
-          <div class="service-mini-grid" id="popularServicesGrid">
-            <div class="service-mini-card">
-              <strong>Shellac/Gel Manicure</strong>
-              <span>$40 Colour · $45 French</span>
-            </div>
-            <div class="service-mini-card">
-              <strong>Spa Shellac/Gel Pedicure</strong>
-              <span>$65 Colour · $70 French</span>
-            </div>
-            <div class="service-mini-card">
-              <strong>Combo Shellac Mani/Pedi</strong>
-              <span>$85 (French extra)</span>
-            </div>
-            <div class="service-mini-card">
-              <strong>Eyelash Classic Full Set</strong>
-              <span>$80 Full · $60+ Fill</span>
-            </div>
-          </div>
-        </section>
-      </div>
+-- Pedicures
+('Pedicures', 'Regular Polish', 'Sơn thường (Regular Polish)', '$40', '$45', false, 10),
+('Pedicures', 'Mini Regular Polish', 'Mini sơn thường', '$35', '$40', false, 11),
+('Pedicures', 'Spa Regular Polish', 'Spa sơn thường', '$50', '$55', false, 12),
+('Pedicures', 'Child 12 & under Regular Polish', 'Trẻ em dưới 12 tuổi (Sơn thường)', '$20', '$25', false, 13),
+('Pedicures', 'Regular Polish Change', 'Thay sơn thường', '$15', '$20', false, 14),
+('Pedicures', 'Shellac/Gel Polish', 'Sơn Gel / Shellac', '$55', '$60', false, 15),
+('Pedicures', 'Mini Shellac/Gel Polish', 'Mini sơn Gel / Shellac', '$50', '$55', false, 16),
+('Pedicures', 'Spa Shellac/Gel Polish', 'Spa sơn Gel / Shellac', '$65', '$70', true, 17),
+('Pedicures', 'Shellac/Gel Polish Change', 'Thay sơn Gel / Shellac', '$35', '$40', false, 18),
 
-      <!-- Booking Form Card -->
-      <section id="booking" class="booking-card">
-        <h2 data-i18n="book_title">Book Appointment</h2>
-        <form id="bookingForm">
-          <!-- Step 1: Location -->
-          <div class="form-step">
-            <label class="step-label"><span class="step-num">1</span> <span data-i18n="step1">Location</span></label>
-            <div class="pill-group" id="locationGroup">
-              <button type="button" class="pill active" data-value="Peninsula Village (120-15355 24 Ave, White Rock, BC)">
-                Peninsula Village · White Rock
-              </button>
-            </div>
-          </div>
+-- Combo Packages
+('Combo Packages', 'Regular Polish Mani/Pedi', 'Combo Mani/Pedi sơn thường', '$55', 'extra', false, 20),
+('Combo Packages', 'Regular Polish Spa Mani/Pedi', 'Combo Spa Mani/Pedi sơn thường', '$75', 'extra', false, 21),
+('Combo Packages', 'Gel Polish Mani/Regular Pedi', 'Combo Gel Mani / Regular Pedi', '$75', 'extra', false, 22),
+('Combo Packages', 'Shellac/Gel Polish Mani/Pedi', 'Combo Shellac/Gel Mani/Pedi', '$85', 'extra', true, 23),
+('Combo Packages', 'Child 12 & under Regular Polish', 'Combo trẻ em dưới 12 tuổi', '$35', 'extra', false, 24),
 
-          <!-- Step 2: Service -->
-          <div class="form-step">
-            <label class="step-label" for="serviceSelect"><span class="step-num">2</span> <span data-i18n="step2">Select Service</span></label>
-            <select id="serviceSelect" class="form-control" required>
-              <optgroup label="Manicures">
-                <option value="Manicure - Regular Polish ($25 / $30 French)">Regular Polish ($25 / $30 French)</option>
-                <option value="Manicure - Spa Regular Polish ($35 / $40 French)">Spa Regular Polish ($35 / $40 French)</option>
-                <option value="Manicure - Shellac/Gel Polish ($40 / $45 French)">Shellac/Gel Polish ($40 / $45 French)</option>
-                <option value="Manicure - Shellac/Gel Polish Change ($35 / $40 French)">Shellac/Gel Polish Change ($35 / $40 French)</option>
-              </optgroup>
-              <optgroup label="Pedicures">
-                <option value="Pedicure - Regular Polish ($40 / $45 French)">Regular Polish ($40 / $45 French)</option>
-                <option value="Pedicure - Spa Regular Polish ($50 / $55 French)">Spa Regular Polish ($50 / $55 French)</option>
-                <option value="Pedicure - Shellac/Gel Polish ($55 / $60 French)">Shellac/Gel Polish ($55 / $60 French)</option>
-                <option value="Pedicure - Spa Shellac/Gel Polish ($65 / $70 French)">Spa Shellac/Gel Polish ($65 / $70 French)</option>
-              </optgroup>
-              <optgroup label="Combo Packages">
-                <option value="Combo - Regular Polish Mani/Pedi ($55)">Regular Polish Mani/Pedi ($55)</option>
-                <option value="Combo - Regular Polish Spa Mani/Pedi ($75)">Regular Polish Spa Mani/Pedi ($75)</option>
-                <option value="Combo - Gel Mani / Regular Pedi ($75)">Gel Polish Mani / Regular Pedi ($75)</option>
-                <option value="Combo - Shellac/Gel Mani/Pedi ($85)">Shellac/Gel Polish Mani/Pedi ($85)</option>
-              </optgroup>
-              <optgroup label="Acrylic Nails">
-                <option value="Acrylic - Full Set Shellac/Gel ($60 / $65 French)">Full Set Shellac/Gel Polish ($60 / $65 French)</option>
-                <option value="Acrylic - Full Set Ombre ($65)">Full Set Ombre ($65)</option>
-                <option value="Acrylic - Fill Shellac/Gel ($50 / $55 French)">Fill Shellac/Gel Polish ($50 / $55 French)</option>
-                <option value="Acrylic - Fill Ombre ($55)">Fill Ombre ($55)</option>
-              </optgroup>
-              <optgroup label="Eyelash Extensions">
-                <option value="Eyelash - Classic Full Set ($80)">Classic Full Set ($80)</option>
-                <option value="Eyelash - Hybrid Full Set ($95)">Hybrid Full Set ($95)</option>
-                <option value="Eyelash - Volume Full Set ($100)">Volume Full Set ($100)</option>
-                <option value="Eyelash - Mega Full Set ($150)">Mega Full Set ($150)</option>
-              </optgroup>
-              <optgroup label="Waxing & Extra Services">
-                <option value="Waxing - Eye Brows ($12)">Waxing: Eye Brows ($12)</option>
-                <option value="Waxing - Full Face ($35)">Waxing: Full Face ($35)</option>
-                <option value="Waxing - Brazilian ($45+)">Waxing: Brazilian ($45+)</option>
-                <option value="Extra - Massage 1 Hour ($80)">Massage ($80 / 1 hour)</option>
-              </optgroup>
-            </select>
-          </div>
+-- Acrylic Nails
+('Acrylic Nails', 'Full Set Shellac/Gel Polish', 'Đắp bột Full Set sơn Gel', '$60', '$65', false, 30),
+('Acrylic Nails', 'Full Set Ombre', 'Đắp bột Full Set Ombre', '$65', '$65', false, 31),
+('Acrylic Nails', 'Full Set Regular Polish', 'Đắp bột Full Set sơn thường', '$55', '$60', false, 32),
+('Acrylic Nails', 'Fill Shellac/Gel Polish', 'Fill bột sơn Gel', '$50', '$55', false, 33),
+('Acrylic Nails', 'Fill Ombre', 'Fill bột Ombre', '$55', '$55', false, 34),
+('Acrylic Nails', 'Fill Regular Polish', 'Fill bột sơn thường', '$45', '$50', false, 35),
+('Acrylic Nails', 'Shellac/Gel Polish Removal', 'Tháo sơn Gel / Shellac', '$10', '$10', false, 36),
+('Acrylic Nails', 'Acrylic Removal', 'Tháo bột Acrylic', '$20', '$20', false, 37),
+('Acrylic Nails', 'Nail Repair', 'Sửa móng', '$6', '$8', false, 38),
 
-          <!-- Step 3: Technician -->
-          <div class="form-step">
-            <label class="step-label"><span class="step-num">3</span> <span data-i18n="step3">Select Technician</span></label>
-            <div class="pill-group" id="techGroup">
-              <button type="button" class="pill active" data-value="Any Technician" data-i18n="tech_any">Any Technician</button>
-              <button type="button" class="pill" data-value="Chloe">Chloe</button>
-              <button type="button" class="pill" data-value="Vy">Vy</button>
-              <button type="button" class="pill" data-value="Hannah">Hannah</button>
-              <button type="button" class="pill" data-value="Leo">Leo</button>
-            </div>
-          </div>
+-- Eyelash Extensions
+('Eyelash Extensions', 'Classic', 'Nối mi Classic', '$80', '$60+', true, 40),
+('Eyelash Extensions', 'Hybrid', 'Nối mi Hybrid', '$95', '$65+', false, 41),
+('Eyelash Extensions', 'Volume', 'Nối mi Volume', '$100', '$70+', false, 42),
+('Eyelash Extensions', 'Mega', 'Nối mi Mega', '$150', '$90+', false, 43),
 
-          <!-- Step 4: Date, Time & Contact -->
-          <div class="form-step">
-            <label class="step-label"><span class="step-num">4</span> <span data-i18n="step4">Date, Time & Contact</span></label>
-            <div class="row-2">
-              <input type="date" id="bookingDate" class="form-control" required />
-              <select id="bookingTime" class="form-control" required>
-                <option value="10:00 AM">10:00 AM</option>
-                <option value="11:30 AM">11:30 AM</option>
-                <option value="1:00 PM">1:00 PM</option>
-                <option value="2:30 PM">2:30 PM</option>
-                <option value="4:00 PM">4:00 PM</option>
-                <option value="5:30 PM">5:30 PM</option>
-              </select>
-            </div>
-            <div class="row-3">
-              <input type="text" id="custName" class="form-control" placeholder="Full Name" data-i18n-placeholder="ph_name" required />
-              <input type="tel" id="custPhone" class="form-control" placeholder="Phone Number" data-i18n-placeholder="ph_phone" required />
-              <input type="email" id="custEmail" class="form-control" placeholder="Email" data-i18n-placeholder="ph_email" required />
-            </div>
-          </div>
+-- Waxing
+('Waxing', 'Eye Brows', 'Wax chân mày', '$12', null, false, 50),
+('Waxing', 'Upper Lip', 'Wax mép trên', '$8', null, false, 51),
+('Waxing', 'Chin', 'Wax cằm', '$10', null, false, 52),
+('Waxing', 'Full Face', 'Wax toàn mặt', '$35', null, false, 53),
+('Waxing', 'Toes/Fingers', 'Wax ngón tay/chân', '$10', null, false, 54),
+('Waxing', 'Full Arm', 'Wax cả tay', '$30', null, false, 55),
+('Waxing', 'Half Arm', 'Wax nửa tay', '$20', null, false, 56),
+('Waxing', 'Under Arm', 'Wax dưới cánh tay', '$15', null, false, 57),
+('Waxing', 'Full Leg', 'Wax cả chân', '$50', null, false, 58),
+('Waxing', 'Half Leg', 'Wax nửa chân', '$30', null, false, 59),
+('Waxing', 'Bikini Line', 'Wax Bikini Line', '$25', null, false, 60),
+('Waxing', 'Brazilian', 'Wax Brazilian', '$45+', null, false, 61),
+('Waxing', 'Full Back', 'Wax lưng', '$45', null, false, 62),
 
-          <input type="text" id="websiteTrap" style="display:none" tabindex="-1" autocomplete="off" />
-
-          <button type="submit" id="submitBtn" class="btn btn-primary btn-block" data-i18n="btn_confirm">
-            Confirm Booking
-          </button>
-          <p class="form-note" data-i18n="form_note">
-            Instant notification will be sent to Trendi Nails Studio manager.
-          </p>
-          <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-        </form>
-      </section>
-    </div>
-  </main>
-
-  <!-- FULL PRICE LIST SECTION -->
-  <section id="pricing" class="pricing-section">
-    <div class="container">
-      <h2 class="section-title">Service Menu & Pricing</h2>
-      <div class="pricing-grid">
-
-        <!-- 1. Manicures -->
-        <div class="price-card">
-          <h3>Manicures</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
-            <tbody>
-              <tr><td>Regular Polish</td><td>$25</td><td>$30</td></tr>
-              <tr><td>Spa Regular Polish</td><td>$35</td><td>$40</td></tr>
-              <tr><td>Child 12 &amp; under Regular Polish</td><td>$15</td><td>$20</td></tr>
-              <tr><td>Regular Polish Change</td><td>$15</td><td>$20</td></tr>
-              <tr><td>Shellac/Gel Polish</td><td>$40</td><td>$45</td></tr>
-              <tr><td>Shellac/Gel Polish Change</td><td>$35</td><td>$40</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 2. Pedicures -->
-        <div class="price-card">
-          <h3>Pedicures</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
-            <tbody>
-              <tr><td>Regular Polish</td><td>$40</td><td>$45</td></tr>
-              <tr><td>Mini Regular Polish</td><td>$35</td><td>$40</td></tr>
-              <tr><td>Spa Regular Polish</td><td>$50</td><td>$55</td></tr>
-              <tr><td>Child 12 &amp; under Regular Polish</td><td>$20</td><td>$25</td></tr>
-              <tr><td>Regular Polish Change</td><td>$15</td><td>$20</td></tr>
-              <tr><td>Shellac/Gel Polish</td><td>$55</td><td>$60</td></tr>
-              <tr><td>Mini Shellac/Gel Polish</td><td>$50</td><td>$55</td></tr>
-              <tr><td>Spa Shellac/Gel Polish</td><td>$65</td><td>$70</td></tr>
-              <tr><td>Shellac/Gel Polish Change</td><td>$35</td><td>$40</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 3. Combo Packages -->
-        <div class="price-card">
-          <h3>Combo Packages</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
-            <tbody>
-              <tr><td>Regular Polish Mani/Pedi</td><td>$55</td><td>extra</td></tr>
-              <tr><td>Regular Polish Spa Mani/Pedi</td><td>$75</td><td>extra</td></tr>
-              <tr><td>Gel Polish Mani/Regular Pedi</td><td>$75</td><td>extra</td></tr>
-              <tr><td>Shellac/Gel Polish Mani/Pedi</td><td>$85</td><td>extra</td></tr>
-              <tr><td>Child 12 &amp; under Regular Polish</td><td>$35</td><td>extra</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 4. Acrylic Nails -->
-        <div class="price-card">
-          <h3>Acrylic Nails</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Colour</th><th>French</th></tr></thead>
-            <tbody>
-              <tr><td>Full Set Shellac/Gel Polish</td><td>$60</td><td>$65</td></tr>
-              <tr><td>Full Set Ombre</td><td>$65</td><td>$65</td></tr>
-              <tr><td>Full Set Regular Polish</td><td>$55</td><td>$60</td></tr>
-              <tr><td>Fill Shellac/Gel Polish</td><td>$50</td><td>$55</td></tr>
-              <tr><td>Fill Ombre</td><td>$55</td><td>$55</td></tr>
-              <tr><td>Fill Regular Polish</td><td>$45</td><td>$50</td></tr>
-              <tr><td>Shellac/Gel Polish Removal</td><td>$10</td><td>$10</td></tr>
-              <tr><td>Acrylic Removal</td><td>$20</td><td>$20</td></tr>
-              <tr><td>Nail Repair</td><td>$6</td><td>$8</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 5. Eyelash Extensions -->
-        <div class="price-card">
-          <h3>Eyelash Extensions</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Full Set</th><th>Fill</th></tr></thead>
-            <tbody>
-              <tr><td>Classic</td><td>$80</td><td>$60+</td></tr>
-              <tr><td>Hybrid</td><td>$95</td><td>$65+</td></tr>
-              <tr><td>Volume</td><td>$100</td><td>$70+</td></tr>
-              <tr><td>Mega</td><td>$150</td><td>$90+</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 6. Waxing -->
-        <div class="price-card">
-          <h3>Waxing</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Price</th></tr></thead>
-            <tbody>
-              <tr><td>Eye Brows</td><td>$12</td></tr>
-              <tr><td>Upper Lip</td><td>$8</td></tr>
-              <tr><td>Chin</td><td>$10</td></tr>
-              <tr><td>Full Face</td><td>$35</td></tr>
-              <tr><td>Toes/Fingers</td><td>$10</td></tr>
-              <tr><td>Full Arm</td><td>$30</td></tr>
-              <tr><td>Half Arm</td><td>$20</td></tr>
-              <tr><td>Under Arm</td><td>$15</td></tr>
-              <tr><td>Full Leg</td><td>$50</td></tr>
-              <tr><td>Half Leg</td><td>$30</td></tr>
-              <tr><td>Bikini Line</td><td>$25</td></tr>
-              <tr><td>Brazilian</td><td>$45+</td></tr>
-              <tr><td>Full Back</td><td>$45</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 7. Extra Services -->
-        <div class="price-card">
-          <h3>Extra Services</h3>
-          <table class="price-table">
-            <thead><tr><th>Service</th><th>Price</th></tr></thead>
-            <tbody>
-              <tr><td>Nail Art</td><td>$5/nail</td></tr>
-              <tr><td>Rhinestones</td><td>$.50/gem</td></tr>
-              <tr><td>Cutting Nails</td><td>$15</td></tr>
-              <tr><td>Foot Massage</td><td>$1/minute</td></tr>
-              <tr><td>Massage (one hour)</td><td>$80</td></tr>
-              <tr><td>Massage (half hour)</td><td>$45</td></tr>
-              <tr><td>Eyebrow Tinting</td><td>$15</td></tr>
-              <tr><td>Eyelash Tinting</td><td>$25</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="locations" class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <strong>Trendi Nails Studio</strong>
-        <p>120-15355 24 Ave @ Peninsula Village<br>White Rock, BC V4A 2H9</p>
-      </div>
-      <div class="footer-col">
-        <strong>Contact</strong>
-        <p>Phone: <a href="tel:+16043850898">604.385.0898</a></p>
-        <p>Instagram: <a href="https://instagram.com/trendi_nails_studio" target="_blank" rel="noopener">@trendi_nails_studio</a></p>
-      </div>
-      <div class="footer-col">
-        <strong>Opening Hours</strong>
-        <p>Mon–Sat: 10:00 AM – 7:00 PM</p>
-        <p>Sunday: 11:00 AM – 5:00 PM</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+-- Extra Services
+('Extra Services', 'Nail Art', 'Vẽ móng (Nail Art)', '$5/nail', null, false, 70),
+('Extra Services', 'Rhinestones', 'Đính đá', '$.50/gem', null, false, 71),
+('Extra Services', 'Cutting Nails', 'Cắt móng', '$15', null, false, 72),
+('Extra Services', 'Foot Massage', 'Massage chân', '$1/minute', null, false, 73),
+('Extra Services', 'Massage (one hour)', 'Massage (1 giờ)', '$80', null, false, 74),
+('Extra Services', 'Massage (half hour)', 'Massage (30 phút)', '$45', null, false, 75),
+('Extra Services', 'Eyebrow Tinting', 'Nhuộm chân mày', '$15', null, false, 76),
+('Extra Services', 'Eyelash Tinting', 'Nhuộm mi', '$25', null, false, 77);
