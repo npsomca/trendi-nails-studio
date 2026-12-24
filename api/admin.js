@@ -37,7 +37,18 @@ export default async function handler(req, res) {
         );
         const data = await r.json();
         return res.status(r.status).json(data);
+       }
+
+      //hàm này thêm sau, không ổn thì xóa đi
+      if (type === "attendance") {
+        const r = await fetch(
+          `${SUPABASE_URL}/rest/v1/nail_attendance?select=*&order=clock_in.desc&limit=300`,
+          { headers }
+        );
+        const data = await r.json();
+        return res.status(r.status).json(data);
       }
+      
       return res.status(400).json({ error: "Invalid type" });
     }
 
