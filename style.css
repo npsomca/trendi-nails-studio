@@ -381,3 +381,91 @@ img {
   .nav-links { display: none; }
   .row-3 { grid-template-columns: 1fr; }
 }
+
+/* Service Menu & Pricing */
+.pricing-section {
+  padding: 20px 0 64px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  margin-bottom: 20px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.price-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.price-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-table th:not(:first-child),
+.price-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-table td {
+  padding: 7px 4px;
+  border-bottom: 1px dashed #efe7e3;
+}
+
+.price-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Footer 3 columns */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.footer-col strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
