@@ -359,6 +359,23 @@ body {
   gap: 10px;
 }
 
+/* Khống chế ảnh trong 4 thẻ dịch vụ */
+.service-mini-card img,
+.service-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Đảm bảo không ảnh nào bị tràn khung */
+img {
+  max-width: 100%;
+}
+
+
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
