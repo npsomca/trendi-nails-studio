@@ -3,11 +3,23 @@ let allBookings = [];
 let allServices = [];
 let allAttendance = [];
 let allStaff = [];
+let bookingView = "calendar";
 
 const loginBox = document.getElementById("loginBox");
 const adminApp = document.getElementById("adminApp");
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
+const filterDateEl = document.getElementById("filterDate");
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+if (!filterDateEl.value) filterDateEl.value = todayISO();
 
 function downloadCSV(filename, headers, rows) {
   const escapeCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -70,6 +82,7 @@ async function enterAdmin() {
     allStaff = await apiGet("staff");
     loginBox.style.display = "none";
     adminApp.style.display = "block";
+    renderDateStrip();
     renderBookings();
     renderServices();
     renderAttendance();
@@ -107,9 +120,63 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
-// Bookings
+// Toggle Calendar / List View
+const viewCalBtn = document.getElementById("viewCalendarBtn");
+const viewListBtn = document.getElementById("viewListBtn");
+const calWrap = document.getElementById("calendarViewWrap");
+const listWrap = document.getElementById("listViewWrap");
+
+viewCalBtn.addEventListener("click", () => {
+  bookingView = "calendar";
+  viewCalBtn.className = "btn btn-sm btn-primary-inline";
+  viewListBtn.className = "btn btn-sm btn-outline";
+  calWrap.style.display = "block";
+  listWrap.style.display = "none";
+  renderCalendar();
+});
+
+viewListBtn.addEventListener("click", () => {
+  bookingView = "list";
+  viewListBtn.className = "btn btn-sm btn-primary-inline";
+  viewCalBtn.className = "btn btn-sm btn-outline";
+  calWrap.style.display = "none";
+  listWrap.style.display = "block";
+  renderListBookings();
+});
+
+// Date Strip (8 days)
+function renderDateStrip() {
+  const strip = document.getElementById("calDateStrip");
+  const selected = filterDateEl.value || todayISO();
+  const base = new Date();
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  let html = "";
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(base);
+    d.setDate(base.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const active = iso === selected ? "active" : "";
+    html += `
+      <div class="date-pill ${active}" data-date="${iso}">
+        <div class="dp-day">${days[d.getDay()]}</div>
+        <div class="dp-num">${d.getDate()}</div>
+      </div>
+    `;
+  }
+  strip.innerHTML = html;
+
+  strip.querySelectorAll(".date-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      filterDateEl.value = pill.dataset.date;
+      renderDateStrip();
+      renderBookings();
+    });
+  });
+}
+
 function getFilteredBookings() {
-  const d = document.getElementById("filterDate").value;
+  const d = filterDateEl.value;
   const st = document.getElementById("filterStatus").value;
   return allBookings.filter((b) => {
     if (d && b.booking_date !== d) return false;
@@ -118,7 +185,68 @@ function getFilteredBookings() {
   });
 }
 
-function renderBookings() {
+function parseHourSlot(timeStr) {
+  if (!timeStr) return 9;
+  const m = String(timeStr).match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if (!m) return 9;
+  let h = parseInt(m[1], 10);
+  const ap = (m[3] || "").toUpperCase();
+  if (ap === "PM" && h < 12) h += 12;
+  if (ap === "AM" && h === 12) h = 0;
+  return h;
+}
+
+function renderCalendar() {
+  const wrap = document.getElementById("calendarGridWrap");
+  const filtered = getFilteredBookings();
+
+  const staffNames = allStaff.filter((s) => s.is_active).map((s) => s.name);
+  const bookingTechs = filtered.map((b) => b.technician).filter(Boolean);
+  const columns = Array.from(new Set([...staffNames, ...bookingTechs]));
+  if (!columns.length) columns.push("Any Technician");
+
+  const hours = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+  const formatHour = (h) => (h === 12 ? "12 PM" : h > 12 ? `${h - 12} PM` : `${h} AM`);
+
+  const thead = `
+    <thead>
+      <tr>
+        <th style="width:76px;">Time</th>
+        ${columns.map((col) => {
+          const cnt = filtered.filter((b) => (b.technician || "Any Technician") === col).length;
+          return `<th><span class="cal-staff-badge">${col}${cnt ? `<span class="cal-count">${cnt}</span>` : ""}</span></th>`;
+        }).join("")}
+      </tr>
+    </thead>
+  `;
+
+  const tbody = `
+    <tbody>
+      ${hours.map((h) => `
+        <tr>
+          <td class="cal-time-col">${formatHour(h)}</td>
+          ${columns.map((col) => {
+            const items = filtered.filter((b) => (b.technician || "Any Technician") === col && parseHourSlot(b.booking_time) === h);
+            return `
+              <td class="cal-cell">
+                ${items.map((b) => `
+                  <div class="cal-event status-${b.status}">
+                    <strong>${b.customer_name}</strong>
+                    <div>${b.booking_time} · ${b.service}</div>
+                  </div>
+                `).join("")}
+              </td>
+            `;
+          }).join("")}
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  wrap.innerHTML = `<table class="cal-table">${thead}${tbody}</table>`;
+}
+
+function renderListBookings() {
   const tbody = document.getElementById("bookingsBody");
   const filtered = getFilteredBookings();
 
@@ -160,7 +288,15 @@ function renderBookings() {
   });
 }
 
-document.getElementById("filterDate").addEventListener("change", renderBookings);
+function renderBookings() {
+  renderCalendar();
+  renderListBookings();
+}
+
+filterDateEl.addEventListener("change", () => {
+  renderDateStrip();
+  renderBookings();
+});
 document.getElementById("filterStatus").addEventListener("change", renderBookings);
 document.getElementById("refreshBookings").addEventListener("click", async () => {
   allBookings = await apiGet("bookings");
@@ -346,11 +482,13 @@ document.getElementById("addStaffForm").addEventListener("submit", async (e) => 
   e.target.reset();
   allStaff = await apiGet("staff");
   renderStaff();
+  renderCalendar();
 });
 
 document.getElementById("refreshStaff").addEventListener("click", async () => {
   allStaff = await apiGet("staff");
   renderStaff();
+  renderCalendar();
 });
 
 if (adminPass) enterAdmin();
