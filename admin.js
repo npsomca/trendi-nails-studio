@@ -2,6 +2,7 @@ let adminPass = sessionStorage.getItem("trendi_admin_pass") || "";
 let allBookings = [];
 let allServices = [];
 let allAttendance = [];
+let allStaff = [];
 
 const loginBox = document.getElementById("loginBox");
 const adminApp = document.getElementById("adminApp");
@@ -35,6 +36,19 @@ async function apiGet(type) {
   return res.json();
 }
 
+async function apiPost(table, payload) {
+  const res = await fetch("/api/admin", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-password": adminPass
+    },
+    body: JSON.stringify({ table, payload })
+  });
+  if (!res.ok) throw new Error("CREATE_ERROR");
+  return res.json();
+}
+
 async function apiPatch(table, id, payload) {
   const res = await fetch("/api/admin", {
     method: "PATCH",
@@ -53,11 +67,13 @@ async function enterAdmin() {
     allBookings = await apiGet("bookings");
     allServices = await apiGet("services");
     allAttendance = await apiGet("attendance");
+    allStaff = await apiGet("staff");
     loginBox.style.display = "none";
     adminApp.style.display = "block";
     renderBookings();
     renderServices();
     renderAttendance();
+    renderStaff();
   } catch (err) {
     sessionStorage.removeItem("trendi_admin_pass");
     adminPass = "";
@@ -273,6 +289,68 @@ document.getElementById("exportAttBtn").addEventListener("click", () => {
     ["Date", "Staff", "Clock In", "Clock Out", "Total Hours"],
     rows
   );
+});
+
+// Staff
+function renderStaff() {
+  const tbody = document.getElementById("staffBody");
+  if (!allStaff.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#7a6a63;">No staff found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = allStaff.map((st) => `
+    <tr data-id="${st.id}">
+      <td><input type="text" class="input s-name" value="${st.name || ""}" /></td>
+      <td><input type="text" class="input input-sm s-pin" maxlength="4" value="${st.pin_code || ""}" /></td>
+      <td>
+        <select class="input s-role">
+          <option value="Technician" ${st.role === "Technician" ? "selected" : ""}>Technician</option>
+          <option value="Manager" ${st.role === "Manager" ? "selected" : ""}>Manager</option>
+          <option value="Receptionist" ${st.role === "Receptionist" ? "selected" : ""}>Receptionist</option>
+        </select>
+      </td>
+      <td><input type="checkbox" class="s-act" ${st.is_active ? "checked" : ""} /></td>
+      <td><button class="btn btn-outline btn-sm save-staff">Save</button></td>
+    </tr>
+  `).join("");
+
+  tbody.querySelectorAll(".save-staff").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const tr = e.target.closest("tr");
+      const id = tr.dataset.id;
+      const payload = {
+        name: tr.querySelector(".s-name").value.trim(),
+        pin_code: tr.querySelector(".s-pin").value.trim(),
+        role: tr.querySelector(".s-role").value,
+        is_active: tr.querySelector(".s-act").checked
+      };
+      e.target.textContent = "...";
+      await apiPatch("nail_staff", id, payload);
+      e.target.textContent = "Saved!";
+      setTimeout(() => (e.target.textContent = "Save"), 1200);
+    });
+  });
+}
+
+document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("newStaffName").value.trim();
+  const pin_code = document.getElementById("newStaffPin").value.trim();
+  const role = document.getElementById("newStaffRole").value;
+  if (!name || pin_code.length !== 4) {
+    alert("Please enter staff name and 4-digit PIN.");
+    return;
+  }
+  await apiPost("nail_staff", { name, pin_code, role, is_active: true });
+  e.target.reset();
+  allStaff = await apiGet("staff");
+  renderStaff();
+});
+
+document.getElementById("refreshStaff").addEventListener("click", async () => {
+  allStaff = await apiGet("staff");
+  renderStaff();
 });
 
 if (adminPass) enterAdmin();
