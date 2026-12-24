@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Trendi Nails Studio</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Màn hình đăng nhập -->
+  <div id="loginBox" class="login-wrapper">
+    <div class="login-card">
+      <h1>Trendi Nails Studio</h1>
+      <p>Manager Portal</p>
+      <form id="loginForm">
+        <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required />
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <div id="loginError" class="error-text"></div>
+    </div>
+  </div>
+
+  <!-- Giao diện quản lý chính -->
+  <div id="adminApp" class="admin-app" style="display:none;">
+    <header class="admin-header">
+      <div class="container header-inner">
+        <div>
+          <strong class="brand-title">TRENDI · Admin</strong>
+        </div>
+        <div class="header-right">
+          <a href="/" class="btn btn-outline btn-sm">View Website</a>
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="bookings">Bookings</button>
+        <button class="tab-btn" data-tab="services">Service Pricing</button>
+      </div>
+
+      <!-- TAB 1: BOOKINGS -->
+      <section id="tab-bookings" class="tab-panel active">
+        <div class="toolbar">
+          <input type="date" id="filterDate" class="input" />
+          <select id="filterStatus" class="input">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button id="refreshBookings" class="btn btn-outline btn-sm">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Tech</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVICES -->
+      <section id="tab-services" class="tab-panel">
+        <div class="toolbar">
+          <input type="text" id="searchService" class="input" placeholder="Search service..." />
+          <button id="refreshServices" class="btn btn-outline btn-sm">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Service (EN)</th>
+                <th>Colour / Full</th>
+                <th>French / Fill</th>
+                <th>Active</th>
+                <th>Save</th>
+              </tr>
+            </thead>
+            <tbody id="servicesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
