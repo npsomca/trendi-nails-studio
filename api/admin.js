@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   };
 
   try {
-    // 1. Lấy dữ liệu (Bookings + Services)
+    // 1. Lấy dữ liệu (Bookings, Services, Attendance, Staff)
     if (req.method === "GET") {
       const type = req.query.type || "bookings";
       if (type === "bookings") {
@@ -27,45 +27,58 @@ export default async function handler(req, res) {
           `${SUPABASE_URL}/rest/v1/nail_bookings?select=*&order=booking_date.desc,booking_time.asc&limit=200`,
           { headers }
         );
-        const data = await r.json();
-        return res.status(r.status).json(data);
+        return res.status(r.status).json(await r.json());
       }
       if (type === "services") {
         const r = await fetch(
           `${SUPABASE_URL}/rest/v1/nail_services?select=*&order=sort_order.asc`,
           { headers }
         );
-        const data = await r.json();
-        return res.status(r.status).json(data);
-       }
-
-      //hàm này thêm sau, không ổn thì xóa đi
+        return res.status(r.status).json(await r.json());
+      }
       if (type === "attendance") {
         const r = await fetch(
           `${SUPABASE_URL}/rest/v1/nail_attendance?select=*&order=clock_in.desc&limit=300`,
           { headers }
         );
-        const data = await r.json();
-        return res.status(r.status).json(data);
+        return res.status(r.status).json(await r.json());
       }
-      
+      if (type === "staff") {
+        const r = await fetch(
+          `${SUPABASE_URL}/rest/v1/nail_staff?select=*&order=id.asc`,
+          { headers }
+        );
+        return res.status(r.status).json(await r.json());
+      }
       return res.status(400).json({ error: "Invalid type" });
     }
 
-    // 2. Cập nhật trạng thái booking hoặc sửa giá dịch vụ
-    if (req.method === "PATCH") {
-      const { table, id, payload } = req.body || {};
-      if (!id || !payload || !["nail_bookings", "nail_services"].includes(table)) {
+    // 2. Thêm thợ mới (POST)
+    if (req.method === "POST") {
+      const { table, payload } = req.body || {};
+      if (table !== "nail_staff" || !payload?.name || !payload?.pin_code) {
         return res.status(400).json({ error: "Invalid payload" });
       }
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/nail_staff`, {
+        method: "POST",
+        headers: { ...headers, Prefer: "return=representation" },
+        body: JSON.stringify(payload)
+      });
+      return res.status(r.status).json(await r.json());
+    }
 
+    // 3. Cập nhật dữ liệu (PATCH)
+    if (req.method === "PATCH") {
+      const { table, id, payload } = req.body || {};
+      if (!id || !payload || !["nail_bookings", "nail_services", "nail_staff"].includes(table)) {
+        return res.status(400).json({ error: "Invalid payload" });
+      }
       const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { ...headers, Prefer: "return=representation" },
         body: JSON.stringify(payload)
       });
-      const data = await r.json();
-      return res.status(r.status).json(data);
+      return res.status(r.status).json(await r.json());
     }
 
     return res.status(405).json({ error: "Method not allowed" });
