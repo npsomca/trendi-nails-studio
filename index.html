@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trendi Nails Studio | Book Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">TN</span>
+        <div>
+          <span class="brand-name">TRENDI</span>
+          <span class="brand-sub">NAILS STUDIO</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#booking" data-i18n="nav_book">Book Now</a>
+        <a href="#locations" data-i18n="nav_locations">Locations</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN · English</option>
+          <option value="fr">FR · Français</option>
+          <option value="vi">VI · Tiếng Việt</option>
+          <option value="zh">ZH · 中文</option>
+          <option value="ko">KO · 한국어</option>
+          <option value="es">ES · Español</option>
+        </select>
+        <a href="#booking" class="btn btn-primary btn-sm" data-i18n="btn_book_top">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Booking Card -->
+  <main class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="hero_eyebrow">CANADA'S PREMIER NAIL CARE</span>
+        <h1 data-i18n="hero_title">Elevate Your Natural Beauty</h1>
+        <p data-i18n="hero_desc">
+          Modern manicure, spa pedicure, Gel-X extensions, and custom nail art across 2 locations in Canada. Book online in 6 languages with instant email confirmation.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-pill">★ 4.9 <span data-i18n="stat_reviews">(2,400+ reviews)</span></div>
+          <div class="stat-pill" data-i18n="stat_locations">2 Locations in Canada</div>
+          <div class="stat-pill" data-i18n="stat_langs">6 Languages Supported</div>
+        </div>
+
+        <section id="services" class="popular-services">
+          <h3 data-i18n="popular_title">Popular Services</h3>
+          <div class="service-mini-grid">
+            <div class="service-mini-card">
+              <strong data-i18n="svc_gel">Gel Manicure</strong>
+              <span>$45 CAD · 40m</span>
+            </div>
+            <div class="service-mini-card">
+              <strong data-i18n="svc_pedi">Spa Pedicure</strong>
+              <span>$55 CAD · 45m</span>
+            </div>
+            <div class="service-mini-card">
+              <strong data-i18n="svc_gelx">Gel-X Extensions</strong>
+              <span>$85 CAD · 60m</span>
+            </div>
+            <div class="service-mini-card">
+              <strong data-i18n="svc_dip">Dip Powder</strong>
+              <span>$55 CAD · 45m</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Booking Form Card -->
+      <section id="booking" class="booking-card">
+        <h2 data-i18n="book_title">Book Appointment</h2>
+        <form id="bookingForm">
+          <!-- Step 1: Location -->
+          <div class="form-step">
+            <label class="step-label"><span class="step-num">1</span> <span data-i18n="step1">Select Location</span></label>
+            <div class="pill-group" id="locationGroup">
+              <button type="button" class="pill active" data-value="Location 1 - Downtown">Location 1 (Downtown)</button>
+              <button type="button" class="pill" data-value="Location 2 - Westside">Location 2 (Westside)</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Service -->
+          <div class="form-step">
+            <label class="step-label" for="serviceSelect"><span class="step-num">2</span> <span data-i18n="step2">Select Service</span></label>
+            <select id="serviceSelect" class="form-control" required>
+              <option value="Gel Manicure ($45 CAD - 40m)" data-i18n="opt_gel">Gel Manicure ($45 CAD - 40m)</option>
+              <option value="Spa Pedicure ($55 CAD - 45m)" data-i18n="opt_pedi">Spa Pedicure ($55 CAD - 45m)</option>
+              <option value="Gel-X Extensions ($85 CAD - 60m)" data-i18n="opt_gelx">Gel-X Extensions ($85 CAD - 60m)</option>
+              <option value="Dip Powder ($55 CAD - 45m)" data-i18n="opt_dip">Dip Powder ($55 CAD - 45m)</option>
+              <option value="Custom Nail Art (From $20 CAD)" data-i18n="opt_art">Custom Nail Art (From $20 CAD)</option>
+            </select>
+          </div>
+
+          <!-- Step 3: Technician -->
+          <div class="form-step">
+            <label class="step-label"><span class="step-num">3</span> <span data-i18n="step3">Select Technician</span></label>
+            <div class="pill-group" id="techGroup">
+              <button type="button" class="pill active" data-value="Any Technician" data-i18n="tech_any">Any Technician</button>
+              <button type="button" class="pill" data-value="Chloe">Chloe</button>
+              <button type="button" class="pill" data-value="Vy">Vy</button>
+              <button type="button" class="pill" data-value="Hannah">Hannah</button>
+              <button type="button" class="pill" data-value="Leo">Leo</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Date, Time & Customer Info -->
+          <div class="form-step">
+            <label class="step-label"><span class="step-num">4</span> <span data-i18n="step4">Date, Time & Contact</span></label>
+            <div class="row-2">
+              <input type="date" id="bookingDate" class="form-control" required />
+              <select id="bookingTime" class="form-control" required>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="2:30 PM">2:30 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+                <option value="5:30 PM">5:30 PM</option>
+              </select>
+            </div>
+            <div class="row-3">
+              <input type="text" id="custName" class="form-control" placeholder="Full Name" data-i18n-placeholder="ph_name" required />
+              <input type="tel" id="custPhone" class="form-control" placeholder="Phone Number" data-i18n-placeholder="ph_phone" required />
+              <input type="email" id="custEmail" class="form-control" placeholder="Email" data-i18n-placeholder="ph_email" required />
+            </div>
+          </div>
+
+          <!-- Honeypot anti-spam (ẩn) -->
+          <input type="text" id="websiteTrap" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block" data-i18n="btn_confirm">
+            Confirm Booking
+          </button>
+          <p class="form-note" data-i18n="form_note">
+            Instant notification will be sent to Trendi Nails Studio manager.
+          </p>
+          <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="locations" class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Trendi Nails Studio</strong> · Canada</div>
+      <div data-i18n="footer_hours">Mon–Sat: 9:30 AM – 7:00 PM | Sun: 11:00 AM – 5:00 PM</div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
