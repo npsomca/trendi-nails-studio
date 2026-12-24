@@ -1,0 +1,174 @@
+let adminPass = sessionStorage.getItem("trendi_admin_pass") || "";
+let allBookings = [];
+let allServices = [];
+
+const loginBox = document.getElementById("loginBox");
+const adminApp = document.getElementById("adminApp");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+
+async function apiGet(type) {
+  const res = await fetch(`/api/admin?type=${type}`, {
+    headers: { "x-admin-password": adminPass }
+  });
+  if (res.status === 401) throw new Error("UNAUTHORIZED");
+  if (!res.ok) throw new Error("API_ERROR");
+  return res.json();
+}
+
+async function apiPatch(table, id, payload) {
+  const res = await fetch("/api/admin", {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-password": adminPass
+    },
+    body: JSON.stringify({ table, id, payload })
+  });
+  if (!res.ok) throw new Error("UPDATE_ERROR");
+  return res.json();
+}
+
+async function enterAdmin() {
+  try {
+    allBookings = await apiGet("bookings");
+    allServices = await apiGet("services");
+    loginBox.style.display = "none";
+    adminApp.style.display = "block";
+    renderBookings();
+    renderServices();
+  } catch (err) {
+    sessionStorage.removeItem("trendi_admin_pass");
+    adminPass = "";
+    loginBox.style.display = "flex";
+    adminApp.style.display = "none";
+    loginError.textContent = err.message === "UNAUTHORIZED"
+      ? "Wrong password."
+      : "Could not load data. Check Vercel env vars.";
+  }
+}
+
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  adminPass = document.getElementById("adminPassInput").value.trim();
+  sessionStorage.setItem("trendi_admin_pass", adminPass);
+  loginError.textContent = "";
+  enterAdmin();
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("trendi_admin_pass");
+  location.reload();
+});
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+// Bookings
+function renderBookings() {
+  const d = document.getElementById("filterDate").value;
+  const st = document.getElementById("filterStatus").value;
+  const tbody = document.getElementById("bookingsBody");
+
+  const filtered = allBookings.filter((b) => {
+    if (d && b.booking_date !== d) return false;
+    if (st && b.status !== st) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#7a6a63;">No bookings found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((b) => `
+    <tr>
+      <td><strong>${b.booking_date}</strong><br><small>${b.booking_time}</small></td>
+      <td>
+        <strong>${b.customer_name}</strong><br>
+        <a href="tel:${b.customer_phone}" class="phone-link">${b.customer_phone}</a>
+      </td>
+      <td>${b.service}</td>
+      <td>${b.technician}</td>
+      <td><span class="badge badge-${b.status}">${b.status}</span></td>
+      <td>
+        <select class="status-select" data-id="${b.id}">
+          <option value="pending" ${b.status === "pending" ? "selected" : ""}>Pending</option>
+          <option value="confirmed" ${b.status === "confirmed" ? "selected" : ""}>Confirmed</option>
+          <option value="completed" ${b.status === "completed" ? "selected" : ""}>Completed</option>
+          <option value="cancelled" ${b.status === "cancelled" ? "selected" : ""}>Cancelled</option>
+        </select>
+      </td>
+    </tr>
+  `).join("");
+
+  tbody.querySelectorAll(".status-select").forEach((sel) => {
+    sel.addEventListener("change", async (e) => {
+      const id = e.target.dataset.id;
+      const status = e.target.value;
+      await apiPatch("nail_bookings", id, { status });
+      const target = allBookings.find((x) => String(x.id) === String(id));
+      if (target) target.status = status;
+      renderBookings();
+    });
+  });
+}
+
+document.getElementById("filterDate").addEventListener("change", renderBookings);
+document.getElementById("filterStatus").addEventListener("change", renderBookings);
+document.getElementById("refreshBookings").addEventListener("click", async () => {
+  allBookings = await apiGet("bookings");
+  renderBookings();
+});
+
+// Services
+function renderServices() {
+  const q = document.getElementById("searchService").value.toLowerCase();
+  const tbody = document.getElementById("servicesBody");
+
+  const filtered = allServices.filter((s) =>
+    s.name_en.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)
+  );
+
+  tbody.innerHTML = filtered.map((s) => `
+    <tr data-id="${s.id}">
+      <td><small>${s.category}</small></td>
+      <td><strong>${s.name_en}</strong></td>
+      <td><input type="text" class="input input-sm p1" value="${s.price_primary || ""}" /></td>
+      <td><input type="text" class="input input-sm p2" value="${s.price_secondary || ""}" /></td>
+      <td><input type="checkbox" class="act" ${s.is_active ? "checked" : ""} /></td>
+      <td><button class="btn btn-outline btn-sm save-svc">Save</button></td>
+    </tr>
+  `).join("");
+
+  tbody.querySelectorAll(".save-svc").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const tr = e.target.closest("tr");
+      const id = tr.dataset.id;
+      const payload = {
+        price_primary: tr.querySelector(".p1").value.trim(),
+        price_secondary: tr.querySelector(".p2").value.trim() || null,
+        is_active: tr.querySelector(".act").checked
+      };
+      e.target.textContent = "...";
+      await apiPatch("nail_services", id, payload);
+      e.target.textContent = "Saved!";
+      setTimeout(() => (e.target.textContent = "Save"), 1200);
+    });
+  });
+}
+
+document.getElementById("searchService").addEventListener("input", renderServices);
+document.getElementById("refreshServices").addEventListener("click", async () => {
+  allServices = await apiGet("services");
+  renderServices();
+});
+
+if (adminPass) enterAdmin();
